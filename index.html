@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="Travel World — dunyo bo'ylab unutilmas sayohatlar.">
+  <title>Travel World | Sayohat olami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./res.css">
+</head>
+<body>
+
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <div class="intro-globe">🌍</div>
+    <h1>TRAVEL <span>WORLD</span></h1>
+    <div class="loader"><span></span></div>
+    <p>Dunyo sizni kutmoqda...</p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <a href="#home" class="logo">TRAVEL<span>WORLD.</span></a>
+
+    <nav class="navbar" id="navbar">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#destinations">Manzillar</a>
+      <a href="#tours">Sayohatlar</a>
+      <a href="#hotels">Mehmonxonalar</a>
+      <a href="#flights">Reyslar</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Mavzuni almashtirish">🌙</button>
+      <button class="icon-btn" id="favoriteBtn" aria-label="Sevimlilar">♡</button>
+      <button class="profile-btn" id="profileBtn">Profil</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">✦ DUNYONI BIZ BILAN KASHF ETING</span>
+        <h1>THE WORLD IS<br> <span>WAITING FOR YOU</span></h1>
+        <p>Orzularingizdagi manzilga yo'l oling. Eng go'zal joylar, unutilmas taassurotlar va yangi sarguzashtlar sizni kutmoqda.</p>
+        <div class="hero-buttons">
+          <a href="#destinations" class="btn btn-primary">Sayohatni boshlash ↗</a>
+          <a href="#tours" class="btn btn-outline">Paketlarni ko'rish</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>40+</strong><small>Manzillar</small></div>
+          <div><strong>20+</strong><small>Sayohat paketi</small></div>
+          <div><strong>15+</strong><small>Mehmonxona</small></div>
+        </div>
+      </div>
+      <div class="hero-badge">✈️ <span>Yangi sarguzashtlar sari</span></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-wrap">
+      <form id="travelSearch" class="search-panel">
+        <label>
+          <span>📍 Qayerga borasiz?</span>
+          <input id="destinationInput" placeholder="Shahar yoki davlat..." list="destinationOptions">
+          <datalist id="destinationOptions"></datalist>
+        </label>
+        <label>
+          <span>🗓 Ketish sanasi</span>
+          <input type="date" id="departureDate">
+        </label>
+        <label>
+          <span>🗓 Qaytish sanasi</span>
+          <input type="date" id="returnDate">
+        </label>
+        <label>
+          <span>👥 Sayohatchilar</span>
+          <select id="travelerCount">
+            <option value="1">1 kishi</option>
+            <option value="2" selected>2 kishi</option>
+            <option value="3">3 kishi</option>
+            <option value="4">4 kishi</option>
+            <option value="5">5+ kishi</option>
+          </select>
+        </label>
+        <button class="btn btn-primary search-btn" type="submit">Qidirish →</button>
+      </form>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section" id="destinations">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DUNYONI KASHF ETING</span>
+          <h2>Mashhur <span>manzillar</span></h2>
+          <p>Keyingi sayohatingiz uchun eng go'zal joylarni tanlang.</p>
+        </div>
+        <a href="#destinations" class="text-link" id="showAllBtn">Barchasini ko'rish ↗</a>
+      </div>
+
+      <div class="filter-row" id="destinationFilters">
+        <button class="filter active" data-region="all">Barchasi</button>
+        <button class="filter" data-region="Europe">Yevropa</button>
+        <button class="filter" data-region="Asia">Osiyo</button>
+        <button class="filter" data-region="America">Amerika</button>
+        <button class="filter" data-region="Africa">Afrika</button>
+        <button class="filter" data-region="Oceania">Okeaniya</button>
+        <button class="filter" data-region="Uzbekistan">O'zbekiston</button>
+      </div>
+
+      <div class="destination-grid" id="destinationGrid"></div>
+      <p class="empty-state hidden" id="destinationEmpty">Manzil topilmadi. Boshqa so'z bilan qidiring.</p>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section categories-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SAYOHAT USLUBI</span>
+          <h2>Qanday dam olishni <span>xohlaysiz?</span></h2>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card" data-category="Beach">
+          <span>🏝️</span><strong>So'lim sohillar</strong><small>Beach Holidays</small>
+        </button>
+        <button class="category-card" data-category="Mountain">
+          <span>🏔️</span><strong>Tog' sarguzashtlari</strong><small>Mountain Adventures</small>
+        </button>
+        <button class="category-card" data-category="City">
+          <span>🌆</span><strong>Shahar sayohatlari</strong><small>City Tours</small>
+        </button>
+        <button class="category-card" data-category="Luxury">
+          <span>💎</span><strong>Hashamatli dam olish</strong><small>Luxury Travel</small>
+        </button>
+        <button class="category-card" data-category="Family">
+          <span>👨‍👩‍👧</span><strong>Oilaviy sayohat</strong><small>Family Travel</small>
+        </button>
+        <button class="category-card" data-category="Adventure">
+          <span>🧗</span><strong>Sarguzashtlar</strong><small>Adventure Travel</small>
+        </button>
+        <button class="category-card" data-category="History">
+          <span>🏛️</span><strong>Tarixiy joylar</strong><small>Historical Tours</small>
+        </button>
+        <button class="category-card" data-category="Nature">
+          <span>🌿</span><strong>Tabiat qo'ynida</strong><small>Nature & Wildlife</small>
+        </button>
+        <button class="category-card" data-category="Camping">
+          <span>⛺</span><strong>Kemping</strong><small>Camping</small>
+        </button>
+        <button class="category-card" data-category="Cruise">
+          <span>🚢</span><strong>Dengiz sayohati</strong><small>Cruise Travel</small>
+        </button>
+        <button class="category-card" data-category="Desert">
+          <span>🐪</span><strong>Cho'l sarguzashti</strong><small>Desert Adventures</small>
+        </button>
+        <button class="category-card" data-category="Romantic">
+          <span>❤️</span><strong>Romantik sayohat</strong><small>Romantic Travel</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- CAROUSEL -->
+    <section class="featured-section" id="featured">
+      <div class="featured-content">
+        <span class="eyebrow">HAFTANING ENG YAXSHI TANLOVI</span>
+        <h2>Yangi joylar,<br><span>yangi xotiralar.</span></h2>
+        <p>O'zingiz orzu qilgan manzilga bugun yo'l oling.</p>
+        <div class="carousel-controls">
+          <button id="prevSlide" aria-label="Oldingi">←</button>
+          <span id="slideCounter">01 / 05</span>
+          <button id="nextSlide" aria-label="Keyingi">→</button>
+        </div>
+      </div>
+      <div class="carousel-image" id="carouselImage">
+        <div class="carousel-caption">
+          <span id="slideLocation">Maldiv orollari</span>
+          <h3 id="slideTitle">Tropik jannat</h3>
+          <button id="slideBook" class="btn btn-primary">Sayohatni tanlash ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOURS -->
+    <section class="section" id="tours">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MAXSUS TAKLIFLAR</span>
+          <h2>Sayohat <span>paketlari</span></h2>
+          <p>Siz uchun tayyorlangan ajoyib sayohat takliflari.</p>
+        </div>
+      </div>
+      <div class="tour-grid" id="tourGrid"></div>
+    </section>
+
+    <!-- HOTELS -->
+    <section class="section hotel-section" id="hotels">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">QULAY JOYLASHUV</span>
+          <h2>Tanlangan <span>mehmonxonalar</span></h2>
+          <p>Sayohatingiz uchun qulay turar joylarni kashf eting.</p>
+        </div>
+      </div>
+      <div class="hotel-grid" id="hotelGrid"></div>
+    </section>
+
+    <!-- FLIGHTS -->
+    <section class="flight-section section" id="flights">
+      <div class="flight-copy">
+        <span class="eyebrow">OSON VA QULAY</span>
+        <h2>Keyingi parvozingizni <span>rejalashtiring</span></h2>
+        <p>Yo'nalish va sanani tanlang. Quyidagi qidiruv demo reyslarni ko'rsatadi.</p>
+      </div>
+      <form class="flight-form" id="flightSearch">
+        <label>Qayerdan
+          <input id="flightFrom" value="Toshkent" required>
+        </label>
+        <label>Qayerga
+          <input id="flightTo" placeholder="Masalan, Istanbul" required>
+        </label>
+        <label>Uchish sanasi
+          <input id="flightDate" type="date" required>
+        </label>
+        <label>Yo'lovchilar
+          <select id="flightPassengers">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Reyslarni qidirish →</button>
+      </form>
+      <div id="flightResults" class="flight-results hidden"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="about-photo"></div>
+      <div class="about-copy">
+        <span class="eyebrow">BIZ HAQIMIZDA</span>
+        <h2>Sayohat — bu shunchaki yo'l emas, <span>bu hayot.</span></h2>
+        <p>Travel World sizga dunyoning go'zal manzillarini kashf etish, sayohatni rejalashtirish va yangi xotiralar yaratishda yordam beradi.</p>
+        <div class="about-points">
+          <p>✓ Turli yo'nalishlar va sayohat paketlari</p>
+          <p>✓ Qulay rejalashtirish imkoniyatlari</p>
+          <p>✓ Sayohat uchun foydali ma'lumotlar</p>
+        </div>
+        <a href="#contact" class="btn btn-primary">Biz bilan bog'lanish ↗</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="section testimonial-section">
+      <span class="eyebrow">MIJOZLAR FIKRI</span>
+      <h2>Sayohatchilarimiz <span>nima deydi?</span></h2>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p id="reviewText">"Sayohatni rejalashtirish juda qulay bo'ldi. Ajoyib taassurotlar bilan qaytdik!"</p>
+        <strong id="reviewName">Aziza M.</strong>
+        <div class="review-controls">
+          <button id="prevReview">←</button>
+          <button id="nextReview">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div>
+        <span class="eyebrow">YANGILIKLARDAN XABARDOR BO'LING</span>
+        <h2>Yangi manzillar sizni kutmoqda!</h2>
+        <p>Sayohat takliflari va yangiliklarni kuzatib boring.</p>
+      </div>
+      <form id="newsletterForm">
+        <input type="email" placeholder="Email manzilingiz" required>
+        <button class="btn btn-primary">Obuna bo'lish →</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">TRAVEL<span>WORLD.</span></a>
+        <p>Dunyoning go'zalligini kashf eting. Yangi xotiralar sari birga yo'l olamiz.</p>
+      </div>
+      <div>
+        <h3>Tezkor havolalar</h3>
+        <a href="#destinations">Manzillar</a>
+        <a href="#tours">Sayohat paketlari</a>
+        <a href="#hotels">Mehmonxonalar</a>
+        <a href="#flights">Aviareyslar</a>
+      </div>
+      <div>
+        <h3>Bog'lanish</h3>
+        <a href="tel:+998916100000">+998 91 610 ** **</a>
+        <a href="tel:+998901230000">+998 90 123 ** **</a>
+        <a href="mailto:info@travelworld.example">info@travelworld.example</a>
+        <p>Toshkent, O'zbekiston</p>
+      </div>
+      <div>
+        <h3>Ijtimoiy tarmoqlar</h3>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://t.me/" target="_blank" rel="noopener">Telegram ↗</a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Travel World. Barcha huquqlar himoyalangan.</p>
+      <a href="#home">Yuqoriga ↑</a>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Yopish">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+  <button id="scrollTop" class="scroll-top" aria-label="Yuqoriga">↑</button>
+
+  <script src="./app.js"></script>
+</body>
+</html>
